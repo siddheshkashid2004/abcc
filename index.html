@@ -1,0 +1,153 @@
+<!doctype html>
+<html lang="mr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>माझं GitHub Pages वेबसाइट</title>
+  <meta name="description" content="Simple, responsive HTML template for GitHub Pages (Marathi)">
+  <style>
+    :root{--accent:#0f62fe;--muted:#6b7280;--bg:#f8fafc;--card:#ffffff}
+    *{box-sizing:border-box}
+    body{margin:0;font-family:system-ui,-apple-system,'Segoe UI',Roboto,'Noto Sans',Helvetica,Arial;line-height:1.5;color:#0f1724;background:var(--bg)}
+    .container{max-width:1100px;margin:0 auto;padding:24px}
+    header{background:linear-gradient(90deg,rgba(15,98,254,0.08),transparent);backdrop-filter:blur(2px)}
+    .nav{display:flex;align-items:center;justify-content:space-between;padding:12px 0}
+    .brand{display:flex;gap:12px;align-items:center}
+    .logo{width:44px;height:44px;border-radius:8px;background:var(--accent);display:grid;place-items:center;color:white;font-weight:700}
+    nav a{margin-left:16px;text-decoration:none;color:var(--muted)}
+    .hero{display:grid;grid-template-columns:1fr 380px;gap:24px;align-items:center;padding:40px 0}
+    .hero h1{margin:0;font-size:clamp(26px,4vw,40px)}
+    .hero p{color:var(--muted);margin-top:12px}
+    .card{background:var(--card);padding:18px;border-radius:12px;box-shadow:0 6px 18px rgba(15,23,42,0.06)}
+    .features{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:16px;margin-top:20px}
+    .feature h3{margin:0 0 8px 0}
+    footer{padding:24px 0;color:var(--muted);text-align:center;margin-top:36px}
+    /* responsive */
+    @media(max-width:880px){
+      .hero{grid-template-columns:1fr}
+      nav a{display:none}
+      .mobile-toggle{display:inline-block}
+    }
+    @media(min-width:881px){.mobile-toggle{display:none}}
+    .btn{display:inline-block;padding:10px 14px;border-radius:8px;text-decoration:none;background:var(--accent);color:white}
+    form label{display:block;font-size:14px;margin-bottom:6px}
+    form input,form textarea{width:100%;padding:10px;border-radius:8px;border:1px solid #e6e9ee}
+    .errors{color:#b00020;font-size:13px;margin-top:6px}
+  </style>
+</head>
+<body>
+  <header>
+    <div class="container nav">
+      <div class="brand">
+        <div class="logo">GK</div>
+        <div>
+          <div style="font-weight:700">GitHub Pages Demo</div>
+          <div style="font-size:13px;color:var(--muted)">Responsive HTML template (Marathi)</div>
+        </div>
+      </div>
+      <nav>
+        <a href="#features">फिचर्स</a>
+        <a href="#about">आमच्या बद्दल</a>
+        <a href="#contact">संपर्क</a>
+      </nav>
+      <button class="mobile-toggle btn" onclick="toggleMenu()">Menu</button>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="hero">
+      <div>
+        <h1>सोपी, सुंदर आणि GitHub Pages साठी तयार असलेली वेबसाइट</h1>
+        <p>हा टेम्प्लेट तुम्ही GitHub वर "index.html" म्हणून ठेवून GitHub Pages वर थेट प्रकाशित करू शकता. स्वच्छ डिझाइन, रिस्पॉन्सिव्ह लेआउट आणि छोटा संपर्क फॉर्म समाविष्ट आहे.</p>
+        <p style="margin-top:18px">
+          <a class="btn" href="#contact">संपर्क करा</a>
+        </p>
+
+        <div class="features" id="features">
+          <div class="card feature">
+            <h3>रिस्पॉन्सिव्ह</h3>
+            <p class="muted">मोबाइल आणि डेस्कटॉप दोन्हीवर सुंदर दिसते.</p>
+          </div>
+          <div class="card feature">
+            <h3>साधी कस्टमायझेशन</h3>
+            <p class="muted">HTML आणि CSS मध्ये सहज बदल करा.</p>
+          </div>
+          <div class="card feature">
+            <h3>GitHub Pages तयार</h3>
+            <p class="muted">फक्त index.html पुश करा आणि Live वेबसाइट पहा.</p>
+          </div>
+        </div>
+      </div>
+
+      <aside class="card">
+        <h3 id="about">बघा आणि वापरा</h3>
+        <p style="color:var(--muted)">हा बाजूचा कार्ड लहान माहिती किंवा प्रोफाइलसाठी उपयुक्त आहे. इथे तुम्ही प्रोफाइल चित्र, लिंक, किंवा प्रोजेक्ट लिंक्स ठेवू शकता.</p>
+        <p style="margin-top:12px"><strong>उदाहरण:</strong></p>
+        <ul style="padding-left:18px;color:var(--muted)">
+          <li>GitHub repo: <code>username/repo-name</code></li>
+          <li>फाइल: <code>index.html</code></li>
+        </ul>
+      </aside>
+    </section>
+
+    <section style="margin-top:28px">
+      <div class="card" id="contact">
+        <h2>संपर्क फॉर्म</h2>
+        <form id="contactForm" onsubmit="return handleSubmit(event)">
+          <label for="name">नाव</label>
+          <input id="name" name="name" required>
+
+          <label for="email" style="margin-top:10px">ईमेल</label>
+          <input id="email" name="email" type="email" required>
+
+          <label for="message" style="margin-top:10px">मेसेज</label>
+          <textarea id="message" name="message" rows="4" required></textarea>
+
+          <div class="errors" id="formErrors" aria-live="polite"></div>
+
+          <p style="margin-top:12px"><button class="btn" type="submit">पाठवा</button></p>
+        </form>
+        <p style="font-size:13px;color:var(--muted);margin-top:8px">टीप: या साध्या टेम्प्लेटमध्ये फॉर्म सबमिशन सर्व्हरकडे जाऊन पाठवले जात नाही. GitHub Pages फक्त स्टॅटिक आहे — वास्तविक फॉर्म हँडल करण्यासाठी Formspree, Netlify Forms किंवा GitHub Actions वापरा.</p>
+      </div>
+    </section>
+
+    <footer>
+      <div>© {YEAR} तुमचं नाव — बनवले GitHub Pages साठी</div>
+    </footer>
+  </main>
+
+  <script>
+    // छोटा मोबाइल मेनू टॉगल
+    function toggleMenu(){
+      const links = document.querySelectorAll('nav a');
+      for(const a of links){
+        a.style.display = (a.style.display === 'inline' ? 'none' : 'inline');
+      }
+    }
+
+    // फॉर्म सबमिशनची सोपी व्हॅलिडेशन आणि घेण्यायोग्य काम
+    function handleSubmit(e){
+      e.preventDefault();
+      const name = document.getElementById('name').value.trim();
+      const email = document.getElementById('email').value.trim();
+      const message = document.getElementById('message').value.trim();
+      const errors = [];
+      if(name.length < 2) errors.push('नाव कमी आहे');
+      if(!email.includes('@')) errors.push('वैध ईमेल द्या');
+      if(message.length < 5) errors.push('मेसेज थोडा लांब असावा');
+      const errBox = document.getElementById('formErrors');
+      if(errors.length){ errBox.textContent = errors.join(' • '); return false; }
+      errBox.textContent = '';
+      // GitHub Pages स्टॅटिक आहे — खाली फक्त युजरला धन्यवाद दाखवतो
+      alert('धन्यवाद, ' + name + '! तुमचा मेसेज स्वीकारला गेला.');
+      document.getElementById('contactForm').reset();
+      return false;
+    }
+
+    // footer मध्ये चालू वर्ष घाला
+    document.addEventListener('DOMContentLoaded',()=>{
+      document.querySelector('footer div').textContent = '© ' + new Date().getFullYear() + ' तुमचं नाव — बनवले GitHub Pages साठी';
+    });
+  </script>
+</body>
+</html>
